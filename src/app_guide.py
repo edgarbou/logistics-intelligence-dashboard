@@ -28,9 +28,10 @@ GUIDE: list[GuideEntry] = [
     GuideEntry("pages", "Which pages exist?", ("pages", "paginas", "sections", "secciones", "menu", "navigate", "navegar", "where", "donde"),
                "Pages (left sidebar): 1) Executive Overview – Power BI Page 1 KPIs, shipments by carrier, concessions "
                "by bucket and country/network mix. 2) Carrier Performance – Power BI Page 2 KPIs, carrier summary, DEA miss "
-               "root causes, warehouse/DEA status and X41/X42 scan comparison. 3) Defects & Concessions – Power BI Page 3 "
+               "root causes, warehouse/DEA status and X41/X42 scan comparison. 3) Defects & Concessions - Power BI Page 3 "
                "KPI cards, concession donut, contacts by CS bucket, network/bucket chart and origin-node table. "
-               "4) AI Assistant – full-screen chat. I can also open a page for you."),
+               "4) Geographic Analysis - country map, postal areas, delivery hotspots and postal-code ranking. "
+               "5) AI Assistant - full-screen chat. I can also open a page for you."),
     GuideEntry("filters", "How do the filters work?", ("filter", "filtro", "filtrar", "sidebar", "barra lateral", "select", "seleccionar", "multiple"),
                "The filter bar at the top of the page has the four Power BI-style filters: PDD date range, country, carrier and volume type. They apply "
                "to every page and to me, and persist when you change page. Empty selection = all values. Options are dependent "
@@ -95,10 +96,10 @@ GUIDE: list[GuideEntry] = [
                "counted. Excel had damaged IDs, postal codes (leading zeros, restored) and week labels (rebuilt from dates). "
                "Missing values are never replaced by zero and no rows are deleted. Details: page 'Data Quality & KPIs'."),
     GuideEntry("geography", "Postal codes and maps", ("postal", "postales", "codigo postal", "codigos postales", "zip", "geography", "geografia", "country", "pais", "region", "area"),
-               "Geographic Analysis: Europe map by country for any KPI, a country table (select a row to filter), postal areas "
-               "(first digits / UK outward letters) as treemap and hotspot bars, an area × month heatmap and a postal-code "
-               "ranking with minimum sample size. Postal codes have no coordinates, so there is no point map. Portugal has no "
-               "postal codes in the data. Search a postal code in Sidebar → Geography."),
+               "Geographic Analysis: Europe map by country for DEA, on-time delivery, concessions or shipments; a country "
+               "performance table; postal areas (first digits / UK outward letters) as a treemap; an area–month delivery-delay "
+               "heatmap; and a postal-code ranking. Postal codes have no coordinates, so there is no point map. Portugal has no "
+               "postal codes in the data. Use the top filter bar to focus on a country, carrier, volume type or date range."),
     GuideEntry("mobile", "Does it work on mobile?", ("mobile", "movil", "phone", "telefono", "tablet", "responsive"),
                "Yes. On small screens the sidebar collapses (open it with the › arrow at the top left), columns stack vertically "
                "and this chat opens full-width. Charts can be scrolled and zoomed by touch."),

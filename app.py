@@ -42,7 +42,7 @@ pages = {
 }
 
 nav = st.navigation(
-    [pages[k] for k in ("executive", "carrier", "defects", "assistant")],
+    [pages[k] for k in ("executive", "carrier", "defects", "geography", "assistant")],
     position="sidebar",
 )
 

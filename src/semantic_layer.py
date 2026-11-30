@@ -246,6 +246,7 @@ class Dimension:
 DIMENSIONS: dict[str, Dimension] = {d.key: d for d in [
     Dimension("country", "Country", "country"),
     Dimension("country_name", "Country name", "country_name"),
+    Dimension("country_iso3", "Country ISO3", "country_iso3"),
     Dimension("carrier", "Carrier", "carrier"),
     Dimension("warehouse_type", "Warehouse type", "warehouse_type"),
     Dimension("network_type", "Network type", "network_type"),

@@ -40,6 +40,7 @@ SUGGESTIONS: dict[str, list[str]] = {
     "executive": ["Summarise the executive KPIs", "Which carrier has the most shipments?", "What is the overall DEA success rate?"],
     "carrier": ["Which carrier has the worst DEA?", "Top DEA miss root causes", "Compare X41 vs X42 by carrier"],
     "defects": ["Main concession reasons", "Which origin node has the most concessions?", "Contact rate by country"],
+    "geography": ["Which country has the lowest DEA?", "Top postal areas by shipments", "Where are delivery delays highest?"],
     "assistant": [
         "Which carrier has the worst DEA success rate, and how many shipments does it handle?",
         "What are the top 5 DEA miss root causes, excluding on-time shipments?",

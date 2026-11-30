@@ -38,6 +38,12 @@ PAGES: dict[str, dict[str, str]] = {
         "icon": ":material/report:",
         "help": "Power BI Page 3: concessions, contacts, origin-node summary and defect reasons.",
     },
+    "geography": {
+        "file": "views/05_Geographic_Analysis.py",
+        "title": "Geographic Analysis",
+        "icon": ":material/public:",
+        "help": "Country map, postal-area performance, delivery hotspots and postal-code ranking.",
+    },
     "assistant": {
         "file": "views/04_AI_Assistant.py",
         "title": "AI Assistant",
