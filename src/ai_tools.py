@@ -32,7 +32,7 @@ from .semantic_layer import (AGGREGATIONS, DATE_DIMENSIONS, DIMENSIONS, GRANULAR
 from .sql_validator import SQLValidationError, validate_sql
 
 MAX_ROWS_TO_MODEL = 50
-PAGE_KEYS = ["executive", "carrier", "defects", "geography", "assistant"]
+PAGE_KEYS = ["executive", "carrier", "defects", "geography", "explorer", "assistant"]
 CHART_TYPES = ["line", "bar", "stacked_bar", "grouped_bar", "area", "scatter", "heatmap", "treemap", "pareto",
                "histogram", "box", "table"]
 FILTER_KEYS = [*LIST_FILTERS, *REASON_FILTERS, *BOOL_FILTERS, *CALENDAR_FILTERS, "date_from", "date_to"]

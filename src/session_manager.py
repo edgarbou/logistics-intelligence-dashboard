@@ -44,6 +44,12 @@ PAGES: dict[str, dict[str, str]] = {
         "icon": ":material/public:",
         "help": "Country map, postal-area performance, delivery hotspots and postal-code ranking.",
     },
+    "explorer": {
+        "file": "views/06_Advanced_Analytics.py",
+        "title": "Advanced Analytics & Data Explorer",
+        "icon": ":material/query_stats:",
+        "help": "Build custom analyses from any KPI, dimension and time grain, or run validated SQL.",
+    },
     "assistant": {
         "file": "views/04_AI_Assistant.py",
         "title": "AI Assistant",

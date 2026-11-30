@@ -27,13 +27,14 @@ The processed files live in `data/processed/`:
 
 ## Pages
 
-The visible app includes the three pages in `Project.pbix`, a Geographic Analysis page, and the AI Assistant:
+The visible app includes the three pages in `Project.pbix`, Geographic Analysis, Advanced Analytics & Data Explorer, and the AI Assistant:
 
 1. Executive Overview
 2. Carrier Performance
 3. Defects & Concessions
 4. Geographic Analysis
-5. AI Assistant
+5. Advanced Analytics & Data Explorer
+6. AI Assistant
 
 Pages are in the left sidebar. The top filter bar exposes the Power BI-style filters: PDD date range, country, carrier and volume type.
 

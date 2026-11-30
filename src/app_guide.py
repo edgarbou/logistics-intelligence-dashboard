@@ -31,7 +31,8 @@ GUIDE: list[GuideEntry] = [
                "root causes, warehouse/DEA status and X41/X42 scan comparison. 3) Defects & Concessions - Power BI Page 3 "
                "KPI cards, concession donut, contacts by CS bucket, network/bucket chart and origin-node table. "
                "4) Geographic Analysis - country map, postal areas, delivery hotspots and postal-code ranking. "
-               "5) AI Assistant - full-screen chat. I can also open a page for you."),
+               "5) Advanced Analytics & Data Explorer - build any KPI × dimension × time analysis, choose chart types, "
+               "export results and run validated SQL. 6) AI Assistant - full-screen chat. I can also open a page for you."),
     GuideEntry("filters", "How do the filters work?", ("filter", "filtro", "filtrar", "sidebar", "barra lateral", "select", "seleccionar", "multiple"),
                "The filter bar at the top of the page has the four Power BI-style filters: PDD date range, country, carrier and volume type. They apply "
                "to every page and to me, and persist when you change page. Empty selection = all values. Options are dependent "
@@ -100,6 +101,11 @@ GUIDE: list[GuideEntry] = [
                "performance table; postal areas (first digits / UK outward letters) as a treemap; an area–month delivery-delay "
                "heatmap; and a postal-code ranking. Postal codes have no coordinates, so there is no point map. Portugal has no "
                "postal codes in the data. Use the top filter bar to focus on a country, carrier, volume type or date range."),
+    GuideEntry("advanced", "How do I build a custom analysis?", ("advanced", "analytics", "explorer", "explorador", "custom", "personalizado", "build", "crear", "analysis", "analisis", "pivot", "chart type", "sql", "consulta"),
+               "Advanced Analytics & Data Explorer lets you choose KPIs or add a custom measure with any aggregation "
+               "(mean, median, min, max, std, P90, P95, sum), pick primary/secondary dimensions, add a time dimension and "
+               "granularity, choose a compatible chart type, sort, limit to Top/Bottom N, set a minimum sample size, and "
+               "export the result as CSV. The SQL Lab expander also accepts validated read-only DuckDB SQL."),
     GuideEntry("mobile", "Does it work on mobile?", ("mobile", "movil", "phone", "telefono", "tablet", "responsive"),
                "Yes. On small screens the sidebar collapses (open it with the › arrow at the top left), columns stack vertically "
                "and this chat opens full-width. Charts can be scrolled and zoomed by touch."),

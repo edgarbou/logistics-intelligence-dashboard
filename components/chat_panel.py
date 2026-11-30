@@ -41,6 +41,7 @@ SUGGESTIONS: dict[str, list[str]] = {
     "carrier": ["Which carrier has the worst DEA?", "Top DEA miss root causes", "Compare X41 vs X42 by carrier"],
     "defects": ["Main concession reasons", "Which origin node has the most concessions?", "Contact rate by country"],
     "geography": ["Which country has the lowest DEA?", "Top postal areas by shipments", "Where are delivery delays highest?"],
+    "explorer": ["Build CPU by carrier and network", "Can I run SQL?", "How do I build a custom analysis?"],
     "assistant": [
         "Which carrier has the worst DEA success rate, and how many shipments does it handle?",
         "What are the top 5 DEA miss root causes, excluding on-time shipments?",
