@@ -22,7 +22,7 @@ def main() -> None:
     raw = (
         Path(sys.argv[1])
         if len(sys.argv) > 1
-        else ROOT / "Data" / "raw_data_logistics_dashboard_clean.csv"
+        else ROOT / "data" / "raw_data_logistics_dashboard_clean.csv"
     )
     t0 = time.perf_counter()
     report = build(raw, ROOT / "data" / "processed")

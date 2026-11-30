@@ -6,6 +6,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 **/.pbi/
-Data/raw_data_logistics_dashboard_clean.csv
+data/raw_data_logistics_dashboard_clean.csv
 *.duckdb
 *.duckdb.tmp
