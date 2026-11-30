@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2_kpi_total_reschedules",
+  "position": {
+    "x": 333.44880148746211,
+    "y": 9.6055210305030236,
+    "z": 1000,
+    "height": 139.96616358732979,
+    "width": 299.1433692356656,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "Total Reschedules"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.Total Reschedules",
+              "nativeQueryRef": "Total Reschedules"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Reschedules'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "11165568c466df102b2b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "Total Reschedules"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

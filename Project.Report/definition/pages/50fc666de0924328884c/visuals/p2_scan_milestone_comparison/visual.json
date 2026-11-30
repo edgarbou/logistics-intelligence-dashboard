@@ -1,0 +1,179 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2_scan_milestone_comparison",
+  "position": {
+    "x": 440,
+    "y": 450,
+    "z": 9000,
+    "height": 230,
+    "width": 400,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "carrier"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.carrier",
+              "nativeQueryRef": "carrier",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "Scan X41 Rate"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.Scan X41 Rate",
+              "nativeQueryRef": "Scan X41 Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "Scan X42 Rate"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.Scan X42 Rate",
+              "nativeQueryRef": "Scan X42 Rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "raw_data_logistics_dashboard_clean"
+                  }
+                },
+                "Property": "Scan X41 Rate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bottom'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scan Milestone Compliance by Carrier'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2cbac66d998ab85c0640",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "carrier"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "cd72cafab2308b5775f7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "Scan X41 Rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e98a3523a598409ee730",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "Scan X42 Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

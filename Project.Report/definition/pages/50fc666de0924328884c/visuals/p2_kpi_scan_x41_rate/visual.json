@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2_kpi_scan_x41_rate",
+  "position": {
+    "x": 647.68656091391824,
+    "y": 9.6055210305030236,
+    "z": 2000,
+    "height": 139.96616358732979,
+    "width": 297.77115194559377,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "Scan X41 Rate"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.Scan X41 Rate",
+              "nativeQueryRef": "Scan X41 Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scan X41 Rate'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "01d26cdc9952e2c97d3a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "Scan X41 Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

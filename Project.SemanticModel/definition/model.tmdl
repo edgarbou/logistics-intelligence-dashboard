@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["raw_data_logistics_dashboard_clean"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table raw_data_logistics_dashboard_clean
+ref table DateTableTemplate_aad5cab7-204d-4d7d-901c-a9501ab02810
+ref table LocalDateTable_ae8631e1-27ae-495b-90f3-4bcd47e08070
+ref table LocalDateTable_a679f3c7-6472-40e3-9d26-53f5ca4e38c9
+ref table LocalDateTable_5921f1c8-7658-4f7e-ac72-5438cf924bec
+ref table LocalDateTable_d636dfa6-3ccc-48b2-a183-7fe3090e5523
+ref table LocalDateTable_d73b9036-069c-49d4-8b90-18fd8c3d99bb
+ref table LocalDateTable_fe24daa2-26c7-42b6-b2e6-b70827768dff
+ref table LocalDateTable_004a0728-8cb4-4fe7-a02b-7a0692cd38ec
+ref table LocalDateTable_41af6337-50ba-4cd0-a737-056ac12170aa
+ref table LocalDateTable_9cae8fec-db19-422b-b011-416aff4b8f06
+ref table LocalDateTable_dd980896-f122-4374-89cd-7ed0b4c55148
+
+ref cultureInfo en-US
+

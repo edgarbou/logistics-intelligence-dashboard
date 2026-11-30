@@ -1,0 +1,407 @@
+table raw_data_logistics_dashboard_clean
+	lineageTag: 01a70c1d-0368-44a4-9083-e0741ba46635
+
+	measure 'Total Shipments' = COUNTROWS('raw_data_logistics_dashboard_clean')
+		formatString: #,0
+
+	measure 'Total Packages' = SUM('raw_data_logistics_dashboard_clean'[packages])
+		formatString: #,0
+
+	measure 'DEA Success Rate' = DIVIDE(CALCULATE(COUNTROWS('raw_data_logistics_dashboard_clean'), 'raw_data_logistics_dashboard_clean'[dea_success] = "Y"), CALCULATE(COUNTROWS('raw_data_logistics_dashboard_clean'), NOT(ISBLANK('raw_data_logistics_dashboard_clean'[dea_success]))), 0)
+		formatString: 0.0%
+
+	measure 'Concession Rate' =
+			DIVIDE(
+			CALCULATE(
+			COUNTROWS('raw_data_logistics_dashboard_clean'),
+			NOT(ISBLANK('raw_data_logistics_dashboard_clean'[concession_bucket_l1])) &&
+			'raw_data_logistics_dashboard_clean'[concession_bucket_l1] <> ""
+			),
+			[Total Shipments],
+			0
+			)
+		formatString: 0.0%
+
+	measure 'Total Contacts' = SUM('raw_data_logistics_dashboard_clean'[number_of_contacts])
+		formatString: #,0
+
+	measure 'Total Reschedules' = SUM('raw_data_logistics_dashboard_clean'[number_of_reschedules])
+		formatString: #,0
+
+	measure 'Avg Reschedules per Shipment' = DIVIDE([Total Reschedules], [Total Shipments], 0)
+		formatString: 0.00
+
+	measure 'Scan X41 Rate' = DIVIDE(CALCULATE(COUNTROWS('raw_data_logistics_dashboard_clean'), 'raw_data_logistics_dashboard_clean'[scan_X41] = "Y"), [Total Shipments], 0)
+		formatString: 0.0%
+
+	measure 'Scan X42 Rate' = DIVIDE(CALCULATE(COUNTROWS('raw_data_logistics_dashboard_clean'), 'raw_data_logistics_dashboard_clean'[scan_X42] = "Y"), [Total Shipments], 0)
+		formatString: 0.0%
+
+	measure 'Contact Rate (per 1K)' = DIVIDE([Total Contacts] * 1000, [Total Shipments], 0)
+		formatString: 0.0
+
+	measure 'Total Concessions' = CALCULATE(COUNTROWS('raw_data_logistics_dashboard_clean'), KEEPFILTERS(NOT(ISBLANK('raw_data_logistics_dashboard_clean'[concession_bucket_l1])) && 'raw_data_logistics_dashboard_clean'[concession_bucket_l1] <> ""))
+		formatString: #,0
+
+	column fulfillment_shipment_id
+		dataType: double
+		lineageTag: 2bb02224-f3eb-4d5c-b896-f14f66245a8f
+		summarizeBy: sum
+		sourceColumn: fulfillment_shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shipments
+		dataType: int64
+		formatString: 0
+		lineageTag: dd0b7559-5b7a-4d3b-9d5b-913c322e11d8
+		summarizeBy: sum
+		sourceColumn: shipments
+
+		annotation SummarizationSetBy = Automatic
+
+	column packages
+		dataType: int64
+		formatString: 0
+		lineageTag: 161757d7-d940-45c5-8bdc-fee6b785f677
+		summarizeBy: sum
+		sourceColumn: packages
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: dc8160d6-484d-4448-aefc-ec0e9f675cd4
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier
+		dataType: string
+		lineageTag: e026c48a-83c8-4137-8dcd-314ab19c24e9
+		summarizeBy: none
+		sourceColumn: carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_type
+		dataType: string
+		lineageTag: fbb2b3bc-1d93-44a9-84b5-720a1f59813e
+		summarizeBy: none
+		sourceColumn: warehouse_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column network_type
+		dataType: string
+		lineageTag: de1fbb30-7cda-49c8-b384-b9b058cae7e7
+		summarizeBy: none
+		sourceColumn: network_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_node
+		dataType: string
+		lineageTag: cfaf4c7c-231d-40d6-9176-be714b89a626
+		summarizeBy: none
+		sourceColumn: origin_node
+
+		annotation SummarizationSetBy = Automatic
+
+	column dest_postal_code
+		dataType: string
+		lineageTag: 3f1066e8-b9b1-4eea-9a11-41f738f44098
+		summarizeBy: none
+		sourceColumn: dest_postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: f9b45aa6-dfa9-45ff-8575-15a1402deb87
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column sd_flag
+		dataType: string
+		lineageTag: cfea96f5-56a7-4f2f-a0e2-730264ef5887
+		summarizeBy: none
+		sourceColumn: sd_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_day
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dbe7deef-5dc2-4bbf-9bd8-1d68f1ca6d3e
+		summarizeBy: none
+		sourceColumn: order_day
+
+		variation Variation
+			isDefault
+			relationship: 928c0c9b-c55b-4bf5-bc9e-671fb9b54901
+			defaultHierarchy: LocalDateTable_ae8631e1-27ae-495b-90f3-4bcd47e08070.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ship_day
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: edafa07f-3973-4950-b0f4-a90285c77a64
+		summarizeBy: none
+		sourceColumn: ship_day
+
+		variation Variation
+			isDefault
+			relationship: 4b27eea5-81f1-4ea1-b50a-bff64125cce8
+			defaultHierarchy: LocalDateTable_a679f3c7-6472-40e3-9d26-53f5ca4e38c9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column slam_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 01ff34d0-1c16-4db1-99a0-12befcfd65c5
+		summarizeBy: none
+		sourceColumn: slam_date
+
+		variation Variation
+			isDefault
+			relationship: dc34b25a-431f-441e-b33c-dd5e02ac2461
+			defaultHierarchy: LocalDateTable_5921f1c8-7658-4f7e-ac72-5438cf924bec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dea_miss_type
+		dataType: string
+		lineageTag: 61f89036-d893-4e6a-ad10-26e5c00a1d4c
+		summarizeBy: none
+		sourceColumn: dea_miss_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column dea_success
+		dataType: string
+		lineageTag: c4a92c5d-4e4f-4a6a-8ef7-a9cc635d66ed
+		summarizeBy: none
+		sourceColumn: dea_success
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_delivery_day
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b5c89546-6bc8-4294-8111-62fad9031775
+		summarizeBy: none
+		sourceColumn: actual_delivery_day
+
+		variation Variation
+			isDefault
+			relationship: 475f4cf3-d4f4-499f-bd38-9569624566de
+			defaultHierarchy: LocalDateTable_d636dfa6-3ccc-48b2-a183-7fe3090e5523.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column external_ead
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8236e91d-aaf8-4db4-8dce-c9cb09fcea13
+		summarizeBy: none
+		sourceColumn: external_ead
+
+		variation Variation
+			isDefault
+			relationship: af27a658-1626-4266-a6df-1d8a5167609c
+			defaultHierarchy: LocalDateTable_d73b9036-069c-49d4-8b90-18fd8c3d99bb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column internal_ead
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ad299d12-d795-4420-a62b-5ed94021f0a5
+		summarizeBy: none
+		sourceColumn: internal_ead
+
+		variation Variation
+			isDefault
+			relationship: c30589c6-66bf-40a5-8f55-4b3be19500df
+			defaultHierarchy: LocalDateTable_fe24daa2-26c7-42b6-b2e6-b70827768dff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'dea_week (pdd week)'
+		dataType: string
+		lineageTag: 890918bb-ce1c-43ce-9695-1e6a33ad3d80
+		summarizeBy: none
+		sourceColumn: dea_week (pdd week)
+
+		annotation SummarizationSetBy = Automatic
+
+	column external_pdd
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 58c6dbcb-8e38-4852-bdbc-eeb4cfdcb236
+		summarizeBy: none
+		sourceColumn: external_pdd
+
+		variation Variation
+			isDefault
+			relationship: 77cf5467-8fe7-4603-86dd-47e6478115fa
+			defaultHierarchy: LocalDateTable_004a0728-8cb4-4fe7-a02b-7a0692cd38ec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column internal_pdd
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ababc6f5-525a-437e-bf6a-8c64264a09cc
+		summarizeBy: none
+		sourceColumn: internal_pdd
+
+		variation Variation
+			isDefault
+			relationship: bc6c627d-62ed-412d-8deb-03ec61baa88c
+			defaultHierarchy: LocalDateTable_41af6337-50ba-4cd0-a737-056ac12170aa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_pdd_made
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 86e6a270-d1fa-4b67-bf79-0da8f0e04776
+		summarizeBy: none
+		sourceColumn: last_pdd_made
+
+		variation Variation
+			isDefault
+			relationship: d436d28b-c216-4ed4-b9b0-274b8f2c1043
+			defaultHierarchy: LocalDateTable_9cae8fec-db19-422b-b011-416aff4b8f06.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column clockstop
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b4d33130-b7e3-4399-9b14-6481817b3f79
+		summarizeBy: none
+		sourceColumn: clockstop
+
+		variation Variation
+			isDefault
+			relationship: 960378ed-8b68-4ff8-954c-72c3d8d0156b
+			defaultHierarchy: LocalDateTable_dd980896-f122-4374-89cd-7ed0b4c55148.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column volume_type
+		dataType: string
+		lineageTag: 1372295a-b570-4a0e-a679-9eee27985136
+		summarizeBy: none
+		sourceColumn: volume_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_reschedules
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a21c754-1114-4efe-9a3d-af3908c88d73
+		summarizeBy: sum
+		sourceColumn: number_of_reschedules
+
+		annotation SummarizationSetBy = Automatic
+
+	column scan_X41
+		dataType: string
+		lineageTag: ea059757-3b72-40f0-9b7d-1ecbab59da02
+		summarizeBy: none
+		sourceColumn: scan_X41
+
+		annotation SummarizationSetBy = Automatic
+
+	column scan_X42
+		dataType: string
+		lineageTag: 4d503fdc-4dd2-40fa-8910-c896cb62648c
+		summarizeBy: none
+		sourceColumn: scan_X42
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_contacts
+		dataType: int64
+		formatString: 0
+		lineageTag: aa20a895-0fe0-4d15-9068-d1335115e92d
+		summarizeBy: sum
+		sourceColumn: number_of_contacts
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_cs_bucket
+		dataType: string
+		lineageTag: 75ce166a-0774-44a0-9b18-4e712f89e952
+		summarizeBy: none
+		sourceColumn: contact_cs_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column concession_bucket_l1
+		dataType: string
+		lineageTag: efd7cffc-c790-439c-8891-c73abc18eb51
+		summarizeBy: none
+		sourceColumn: concession_bucket_l1
+
+		annotation SummarizationSetBy = Automatic
+
+	column c2d
+		dataType: string
+		lineageTag: d1ef10cd-d4ae-4e11-9ebf-bf2ea84ebf5a
+		summarizeBy: none
+		sourceColumn: c2d
+
+		annotation SummarizationSetBy = Automatic
+
+	column c2p
+		dataType: string
+		lineageTag: 4eccc156-0d83-4471-b048-8f1085d3618a
+		summarizeBy: none
+		sourceColumn: c2p
+
+		annotation SummarizationSetBy = Automatic
+
+	partition raw_data_logistics_dashboard_clean = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rackw\Escritorio\LaSalle 26-27\Data Applications in E-Logistics & Supply Chain\Final P1\raw_data_logistics_dashboard_clean.csv"),[Delimiter=",", Columns=33, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"fulfillment_shipment_id", type number}, {"shipments", Int64.Type}, {"packages", Int64.Type}, {"order_id", type text}, {"carrier", type text}, {"warehouse_type", type text}, {"network_type", type text}, {"origin_node", type text}, {"dest_postal_code", type text}, {"country", type text}, {"sd_flag", type text}, {"order_day", type date}, {"ship_day", type date}, {"slam_date", type date}, {"dea_miss_type", type text}, {"dea_success", type text}, {"actual_delivery_day", type date}, {"external_ead", type date}, {"internal_ead", type date}, {"dea_week (pdd week)", type text}, {"external_pdd", type date}, {"internal_pdd", type date}, {"last_pdd_made", type date}, {"clockstop", type date}, {"volume_type", type text}, {"number_of_reschedules", Int64.Type}, {"scan_X41", type text}, {"scan_X42", type text}, {"number_of_contacts", Int64.Type}, {"contact_cs_bucket", type text}, {"concession_bucket_l1", type text}, {"c2d", type text}, {"c2p", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

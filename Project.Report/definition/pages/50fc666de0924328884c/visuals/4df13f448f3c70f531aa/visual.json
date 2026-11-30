@@ -1,0 +1,185 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4df13f448f3c70f531aa",
+  "position": {
+    "x": 28.816563091509071,
+    "y": 164.66607480862328,
+    "z": 10000,
+    "height": 270.32680614415654,
+    "width": 580.44791370039707,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "carrier"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.carrier",
+              "nativeQueryRef": "carrier"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "Total Shipments"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.Total Shipments",
+              "nativeQueryRef": "Total Shipments"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "DEA Success Rate"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.DEA Success Rate",
+              "nativeQueryRef": "DEA Success Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "Total Reschedules"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.Total Reschedules",
+              "nativeQueryRef": "Total Reschedules"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_data_logistics_dashboard_clean"
+                    }
+                  },
+                  "Property": "Scan X41 Rate"
+                }
+              },
+              "queryRef": "raw_data_logistics_dashboard_clean.Scan X41 Rate",
+              "nativeQueryRef": "Scan X41 Rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "raw_data_logistics_dashboard_clean"
+                  }
+                },
+                "Property": "carrier"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "05d6c686aa58d082b9f1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "carrier"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ec9a0d8ac8f2613023b1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "Total Shipments"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "45b2615afa04b5a27a7d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "Total Reschedules"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ff4165004b00e972d46c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "DEA Success Rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "010009a0894352466985",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "raw_data_logistics_dashboard_clean"
+              }
+            },
+            "Property": "Scan X41 Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

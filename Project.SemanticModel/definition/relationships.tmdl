@@ -1,0 +1,50 @@
+relationship 928c0c9b-c55b-4bf5-bc9e-671fb9b54901
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.order_day
+	toColumn: LocalDateTable_ae8631e1-27ae-495b-90f3-4bcd47e08070.Date
+
+relationship 4b27eea5-81f1-4ea1-b50a-bff64125cce8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.ship_day
+	toColumn: LocalDateTable_a679f3c7-6472-40e3-9d26-53f5ca4e38c9.Date
+
+relationship dc34b25a-431f-441e-b33c-dd5e02ac2461
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.slam_date
+	toColumn: LocalDateTable_5921f1c8-7658-4f7e-ac72-5438cf924bec.Date
+
+relationship 475f4cf3-d4f4-499f-bd38-9569624566de
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.actual_delivery_day
+	toColumn: LocalDateTable_d636dfa6-3ccc-48b2-a183-7fe3090e5523.Date
+
+relationship af27a658-1626-4266-a6df-1d8a5167609c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.external_ead
+	toColumn: LocalDateTable_d73b9036-069c-49d4-8b90-18fd8c3d99bb.Date
+
+relationship c30589c6-66bf-40a5-8f55-4b3be19500df
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.internal_ead
+	toColumn: LocalDateTable_fe24daa2-26c7-42b6-b2e6-b70827768dff.Date
+
+relationship 77cf5467-8fe7-4603-86dd-47e6478115fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.external_pdd
+	toColumn: LocalDateTable_004a0728-8cb4-4fe7-a02b-7a0692cd38ec.Date
+
+relationship bc6c627d-62ed-412d-8deb-03ec61baa88c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.internal_pdd
+	toColumn: LocalDateTable_41af6337-50ba-4cd0-a737-056ac12170aa.Date
+
+relationship d436d28b-c216-4ed4-b9b0-274b8f2c1043
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.last_pdd_made
+	toColumn: LocalDateTable_9cae8fec-db19-422b-b011-416aff4b8f06.Date
+
+relationship 960378ed-8b68-4ff8-954c-72c3d8d0156b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_data_logistics_dashboard_clean.clockstop
+	toColumn: LocalDateTable_dd980896-f122-4374-89cd-7ed0b4c55148.Date
+

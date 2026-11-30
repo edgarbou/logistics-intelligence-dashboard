@@ -1,0 +1,9 @@
+streamlit>=1.57,<2
+duckdb>=1.4,<2
+pyarrow>=15,<30
+pandas>=2.2,<4
+numpy>=1.26,<3
+plotly>=6,<8
+openai>=1.50,<3
+python-dotenv>=1.0,<2
+sqlglot>=25,<40

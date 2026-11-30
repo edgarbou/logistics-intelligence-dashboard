@@ -1,0 +1,53 @@
+[theme]
+base = "light"
+primaryColor = "#0F9D9A"
+backgroundColor = "#F5F7FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0B1F3A"
+linkColor = "#1F5AA6"
+borderColor = "#E3E8EF"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+baseRadius = "10px"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#EAF2FB"
+dataframeHeaderTextColor = "#0B1F3A"
+dataframeBorderColor = "#E3E8EF"
+chartCategoricalColors = [
+  "#1F5AA6",
+  "#0F9D9A",
+  "#0B1F3A",
+  "#7FA7D9",
+  "#5FC4BF",
+  "#F2A541",
+  "#8E6BB8",
+  "#C0504D",
+  "#9AA5B1",
+  "#3D8B37",
+]
+chartSequentialColors = [
+  "#EAF2FB",
+  "#D5E4F6",
+  "#BCD3EE",
+  "#9CBDE6",
+  "#7FA7D9",
+  "#5B8BC9",
+  "#3E70B8",
+  "#2A5AA3",
+  "#17407F",
+  "#0B1F3A",
+]
+chartDivergingColors = [
+  "#D64545",
+  "#E07A7A",
+  "#EDB0B0",
+  "#F7DCDC",
+  "#F5F7FA",
+  "#D7EDE2",
+  "#A8DCC0",
+  "#6FC596",
+  "#3BAE70",
+  "#1E9E5A",
+]
+
+[server]
+headless = false
