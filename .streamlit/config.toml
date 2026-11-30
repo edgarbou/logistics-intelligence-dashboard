@@ -48,6 +48,3 @@ chartDivergingColors = [
   "#3BAE70",
   "#1E9E5A",
 ]
-
-[server]
-headless = false
