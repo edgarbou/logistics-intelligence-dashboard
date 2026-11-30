@@ -36,7 +36,7 @@ The visible app includes the three pages in `Project.pbix`, Geographic Analysis,
 5. Advanced Analytics & Data Explorer
 6. AI Assistant
 
-Pages are in the left sidebar. The top filter bar exposes the Power BI-style filters: PDD date range, country, carrier and volume type.
+Pages and the global filters are in the left sidebar. The filters expose the Power BI-style controls: PDD date range, country, carrier and volume type.
 
 ## AI configuration
 

@@ -34,19 +34,18 @@ GUIDE: list[GuideEntry] = [
                "5) Advanced Analytics & Data Explorer - build any KPI × dimension × time analysis, choose chart types, "
                "export results and run validated SQL. 6) AI Assistant - full-screen chat. I can also open a page for you."),
     GuideEntry("filters", "How do the filters work?", ("filter", "filtro", "filtrar", "sidebar", "barra lateral", "select", "seleccionar", "multiple"),
-               "The filter bar at the top of the page has the four Power BI-style filters: PDD date range, country, carrier and volume type. They apply "
+               "The left sidebar, below the page navigation, has the four Power BI-style filters: PDD date range, country, carrier and volume type. They apply "
                "to every page and to me, and persist when you change page. Empty selection = all values. Options are dependent "
                "(choose Spain and the carrier list only shows carriers that serve Spain). You can also ask me: "
                "'filter to Spain and Italy'."),
     GuideEntry("reset", "How do I remove or reset filters?", ("reset", "remove", "clear", "quitar", "quito", "quita", "borrar", "borro", "eliminar", "limpiar", "chip", "remove filters", "quitar filtros", "quito los filtros"),
                "Active filters appear as chips under the page title: click ✕ on a chip to remove that filter. 'Reset' in "
-               "the top filter bar clears every filter (the date perspective is kept). You can also ask me 'remove the carrier filter' "
+               "the sidebar's Reset filters button clears every filter. You can also ask me 'remove the carrier filter' "
                "or 'reset all filters'."),
     GuideEntry("dates", "How do dates, timeline and granularity work?", ("date", "fecha", "timeline", "period", "periodo", "granularity", "granularidad", "week", "month", "mes", "semana", "quarter", "trimestre", "pdd"),
-               "Sidebar → Time: choose the date perspective (Promised Delivery Date PDD = main timeline, Order, Ship, Actual "
-               "Delivery or Estimated Arrival date), a date range, the granularity (daily, weekly, monthly, quarterly, yearly) "
-               "and calendar parts (year, quarter, month, ISO week, weekday). Data: orders 2024-01-01 → 2024-11-14; PDD runs into "
-               "December with very low volume after ~22 Nov."),
+               "The sidebar Date range filter uses Promised Delivery Date (PDD), the main dashboard timeline. "
+               "Data: orders 2024-01-01 → 2024-11-14; PDD runs into December with very low volume after ~22 Nov. "
+               "Time granularity is available inside Advanced Analytics when you add a time dimension."),
     GuideEntry("comparisons", "How do period comparisons (MoM, QoQ, YoY…) work?", ("compare", "comparar", "comparison", "mom", "qoq", "wow", "yoy", "ytd", "mtd", "rolling", "previous", "anterior", "mes anterior", "previous month", "periodo anterior", "variacion", "change"),
                "Executive Overview → 'Comparison' selector: Previous period, DoD, WoW, MoM, QoQ, YoY, MTD, QTD, YTD, rolling "
                "7/30/90/365 days. Equivalent periods are always used (an incomplete month is compared with the same days of the "
@@ -100,7 +99,7 @@ GUIDE: list[GuideEntry] = [
                "Geographic Analysis: Europe map by country for DEA, on-time delivery, concessions or shipments; a country "
                "performance table; postal areas (first digits / UK outward letters) as a treemap; an area–month delivery-delay "
                "heatmap; and a postal-code ranking. Postal codes have no coordinates, so there is no point map. Portugal has no "
-               "postal codes in the data. Use the top filter bar to focus on a country, carrier, volume type or date range."),
+               "postal codes in the data. Use the left-sidebar filters to focus on a country, carrier, volume type or date range."),
     GuideEntry("advanced", "How do I build a custom analysis?", ("advanced", "analytics", "explorer", "explorador", "custom", "personalizado", "build", "crear", "analysis", "analisis", "pivot", "chart type", "sql", "consulta"),
                "Advanced Analytics & Data Explorer lets you choose KPIs or add a custom measure with any aggregation "
                "(mean, median, min, max, std, P90, P95, sum), pick primary/secondary dimensions, add a time dimension and "
