@@ -34,7 +34,7 @@ The visible app mirrors the three pages in `Project.pbix` and adds the AI Assist
 3. Defects & Concessions
 4. AI Assistant
 
-The sidebar exposes the Power BI-style filters: PDD date range, country, carrier and volume type.
+Pages are in the left sidebar. The top filter bar exposes the Power BI-style filters: PDD date range, country, carrier and volume type.
 
 ## AI configuration
 

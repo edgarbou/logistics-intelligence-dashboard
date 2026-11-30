@@ -26,19 +26,19 @@ GUIDE: list[GuideEntry] = [
                "It mirrors the three Power BI report pages and adds this AI assistant. Built with Streamlit, "
                "DuckDB, Parquet, Plotly and DeepSeek."),
     GuideEntry("pages", "Which pages exist?", ("pages", "paginas", "sections", "secciones", "menu", "navigate", "navegar", "where", "donde"),
-               "Pages (top navigation): 1) Executive Overview – Power BI Page 1 KPIs, shipments by carrier, concessions "
+               "Pages (left sidebar): 1) Executive Overview – Power BI Page 1 KPIs, shipments by carrier, concessions "
                "by bucket and country/network mix. 2) Carrier Performance – Power BI Page 2 KPIs, carrier summary, DEA miss "
                "root causes, warehouse/DEA status and X41/X42 scan comparison. 3) Defects & Concessions – Power BI Page 3 "
                "KPI cards, concession donut, contacts by CS bucket, network/bucket chart and origin-node table. "
                "4) AI Assistant – full-screen chat. I can also open a page for you."),
     GuideEntry("filters", "How do the filters work?", ("filter", "filtro", "filtrar", "sidebar", "barra lateral", "select", "seleccionar", "multiple"),
-               "The sidebar has the four Power BI-style filters: PDD date range, country, carrier and volume type. They apply "
+               "The filter bar at the top of the page has the four Power BI-style filters: PDD date range, country, carrier and volume type. They apply "
                "to every page and to me, and persist when you change page. Empty selection = all values. Options are dependent "
                "(choose Spain and the carrier list only shows carriers that serve Spain). You can also ask me: "
                "'filter to Spain and Italy'."),
     GuideEntry("reset", "How do I remove or reset filters?", ("reset", "remove", "clear", "quitar", "quito", "quita", "borrar", "borro", "eliminar", "limpiar", "chip", "remove filters", "quitar filtros", "quito los filtros"),
-               "Active filters appear as chips under the page title: click ✕ on a chip to remove that filter. 'Reset all' in "
-               "the sidebar clears every filter (the date perspective is kept). You can also ask me 'remove the carrier filter' "
+               "Active filters appear as chips under the page title: click ✕ on a chip to remove that filter. 'Reset' in "
+               "the top filter bar clears every filter (the date perspective is kept). You can also ask me 'remove the carrier filter' "
                "or 'reset all filters'."),
     GuideEntry("dates", "How do dates, timeline and granularity work?", ("date", "fecha", "timeline", "period", "periodo", "granularity", "granularidad", "week", "month", "mes", "semana", "quarter", "trimestre", "pdd"),
                "Sidebar → Time: choose the date perspective (Promised Delivery Date PDD = main timeline, Order, Ship, Actual "

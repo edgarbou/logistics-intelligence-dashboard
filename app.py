@@ -43,7 +43,7 @@ pages = {
 
 nav = st.navigation(
     [pages[k] for k in ("executive", "carrier", "defects", "assistant")],
-    position="top",
+    position="sidebar",
 )
 
 # Navigation requested by the AI assistant (or any component) in the previous run.
@@ -51,10 +51,9 @@ target = st.session_state.pop("_nav_target", None)
 if target and pages[target].url_path != nav.url_path:
     st.switch_page(pages[target])
 
-st.sidebar.markdown("## 📦 Logistics Intelligence")
 render_filter_panel()
 st.sidebar.caption(
-    "Data: 955,828 shipments · 2024 · Streamlit, DuckDB, Parquet, Plotly & DeepSeek."
+    "955,828 shipments · 2024\n\nStreamlit, DuckDB, Parquet, Plotly & DeepSeek."
 )
 
 nav.run()
